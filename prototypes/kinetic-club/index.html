@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabzaa — Fast GPS Run Log &amp; Segment Leaderboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="container bar-inner">
+      <a href="#top" class="wordmark">Kabzaa</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#run-preview">Run view</a>
+        <a href="#capabilities">In the beta</a>
+        <a href="../../index.html" class="switch-proto">All prototypes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="poster-hero">
+      <div class="container poster-grid">
+        <div>
+          <p class="store-announcement">
+            <span class="store-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3Z"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.53.235-1.006.61-1.34Zm11.244 11.244l2.927 2.927-10.89 6.21 7.963-9.137Zm3.988-2.275 2.42 1.38c.984.562.984 1.986 0 2.548l-2.42 1.38-3.175-3.175 3.175-2.133ZM6.89 1.805l10.89 6.21-2.927 2.927L6.89 1.805Z"/></svg>
+            </span>
+            Coming soon to Apple App Store &amp; Google Play · 100-runner beta
+          </p>
+          <h1>Upload your run, check your splits, and race local segments</h1>
+          <p class="poster-sub">
+            Built for runners in Delhi, Mumbai, Bangalore, Pune, and Kolkata. Record GPS runs or upload .fit and .gpx tracks, follow friends in a chronological feed with kudos, and compete on road and trail segments.
+          </p>
+
+          <form class="club-form" id="join" novalidate>
+            <div class="club-form-row">
+              <label for="club-email" class="sr-only">Email address</label>
+              <input id="club-email" type="email" placeholder="you@domain.com" required />
+              <label for="club-city" class="sr-only">Beta city</label>
+              <select id="club-city" aria-label="Beta city">
+                <option value="Bangalore">Bangalore</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Pune">Pune</option>
+                <option value="Kolkata">Kolkata</option>
+              </select>
+              <button type="submit">Join beta waitlist</button>
+            </div>
+            <p class="club-msg" id="club-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="store-note">
+            No watch setup required — record in-app or upload .fit and .gpx files directly.
+          </p>
+        </div>
+
+        <div class="run-box" id="run-preview">
+          <div class="run-head">
+            <div>
+              <div class="run-title">Cubbon Park 6K</div>
+              <div class="run-meta">6.12 km · 29:44 · 4:51 /km · +56 m</div>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Activity view mode">
+              <button type="button" class="toggle-btn is-active" data-view="splits">Splits</button>
+              <button type="button" class="toggle-btn" data-view="segments">Segments</button>
+            </div>
+          </div>
+
+          <div class="run-visual">
+            <svg viewBox="0 0 360 140" class="run-svg" role="img" aria-label="GPS route polyline for Cubbon Park 6K">
+              <rect width="360" height="140" fill="#12110f" />
+              <path d="M 36 102 L 96 48 L 184 36 L 268 72 L 324 44" fill="none" stroke="#e5a00d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="36" cy="102" r="4" fill="#4cc38a" />
+              <circle cx="324" cy="44" r="4" fill="#efe9de" />
+            </svg>
+          </div>
+
+          <div id="view-splits">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Km</th>
+                  <th>Pace</th>
+                  <th>Elev</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>4:56 /km</td><td>+12 m</td></tr>
+                <tr><td>2</td><td>4:49 /km</td><td>+18 m</td></tr>
+                <tr><td>3</td><td>4:44 /km</td><td>+14 m</td></tr>
+                <tr><td>4</td><td>4:53 /km</td><td>+12 m</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="view-segments" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th>Time</th>
+                  <th>Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Queen Victoria Climb (1.2 km)</td><td>05:12</td><td>#2</td></tr>
+                <tr><td>Bandstand Straight (0.9 km)</td><td>03:58</td><td>#1</td></tr>
+                <tr><td>High Court Loop (1.6 km)</td><td>07:41</td><td>#4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs-section" id="capabilities">
+      <div class="container">
+        <div class="tabs-header">
+          <div>
+            <h2>What ships in the beta</h2>
+            <p class="tabs-sub">Scoped for our first 100 runners across Delhi, Mumbai, Bangalore, Pune, and Kolkata.</p>
+          </div>
+          <div class="tab-buttons" role="tablist" aria-label="Beta capabilities">
+            <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="tracking">Tracking &amp; Upload</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="feed">Feed &amp; Kudos</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="segments">Segments</button>
+          </div>
+        </div>
+
+        <div class="tab-panel is-active" id="tab-tracking" role="tabpanel">
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>GPS recording with offline buffering</h3>
+              <p>Record runs even on spotty park networks. Your track points buffer locally and upload cleanly when you finish.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m5-7-5-5-5 5m14 7v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>.fit and .gpx file uploads</h3>
+              <p>Upload existing .fit or .gpx tracks with sub-second confirmation while splits and segment matches process asynchronously.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Personal activity details</h3>
+              <p>Inspect your route polyline, total distance, elapsed time, average pace, kilometer splits, and elevation gain.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>Reliable even when a match fails</h3>
+              <p>If a noisy GPS trace cannot match a segment, your run, route map, and pace stats still appear in your log and feed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-feed" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/></svg>Chronological group feed</h3>
+              <p>Follow other beta runners and read their recent runs in time order—no algorithmic reordering.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>One-tap kudos</h3>
+              <p>Acknowledge a friend's morning loop or weekend effort straight from the feed.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Fast feed reads</h3>
+              <p>Designed for < 300 ms feed and activity loads even right after a Sunday group run burst.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Coming soon to iOS &amp; Android</h3>
+              <p>Native apps for Apple App Store and Google Play are in final beta prep.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-segments" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Road and trail segment matching</h3>
+              <p>Every uploaded run is checked against shared neighborhood segments to record valid efforts automatically.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/></svg>Best-effort leaderboards</h3>
+              <p>See the fastest time per runner on each segment alongside your own personal best.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>Up to 500 beta segments</h3>
+              <p>Focused segment coverage across popular loops in Delhi, Mumbai, Bangalore, Pune, and Kolkata.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Near-real-time updates</h3>
+              <p>Leaderboard standings update within seconds after your run finishes processing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Kabzaa · iOS &amp; Android Coming Soon</span>
+      <a href="../../index.html">Back to all 3 prototypes</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
