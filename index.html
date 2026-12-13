@@ -3,217 +3,324 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kabzaa — Website UI Prototypes</title>
+  <title>Kabzaa — Complete a Loop, Capture the Area</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0f0f10;
-      --surface: #19191b;
-      --border: rgba(237, 237, 237, 0.08);
-      --text: #ededed;
-      --secondary: #a1a1a6;
-      --muted: #85858b;
-      --accent: #ededed;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      padding: 48px 24px 72px;
-    }
-    .container {
-      max-width: 1152px;
-      margin: 0 auto;
-    }
-    header {
-      margin-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-    }
-    h1 {
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      color: var(--secondary);
-      max-width: 62ch;
-      font-size: 1rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(312px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .preview-box {
-      height: 148px;
-      border-radius: 8px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--border);
-    }
-    .preview-ink {
-      background: #0b0d14;
-      color: #eef0f5;
-    }
-    .preview-paper {
-      background: #f7f4ee;
-      color: #1f1b16;
-      border-color: rgba(31, 27, 22, 0.1);
-    }
-    .preview-warm {
-      background: #161513;
-      color: #efe9de;
-    }
-    .swatches {
-      display: flex;
-      gap: 8px;
-    }
-    .swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.28);
-    }
-    .preview-title {
-      font-size: 1.125rem;
-      font-weight: 500;
-    }
-    .meta h2 {
-      font-size: 1.0625rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-    .meta p {
-      color: var(--secondary);
-      font-size: 0.9375rem;
-    }
-    .meta ul {
-      margin-top: 12px;
-      padding-left: 16px;
-      color: var(--muted);
-      font-size: 0.875rem;
-      display: grid;
-      gap: 4px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.9375rem;
-      text-decoration: none;
-      background: var(--accent);
-      color: var(--bg);
-      width: 100%;
-    }
-    .btn:hover { opacity: 0.9; }
-    .btn:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 2px;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Kabzaa — Beta Marketing Prototypes</h1>
-      <p class="subtitle">
-        Three unslopped directions scoped to the 100-runner MVP: GPS/.fit/.gpx run uploads, route polylines and splits, chronological feed with kudos, and road/trail segment leaderboards.
-      </p>
-    </header>
+  <header class="bar">
+    <div class="container bar-inner">
+      <a href="#top" class="wordmark">Kabzaa</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#run-preview">Loop rule</a>
+        <a href="#capabilities">In the beta</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="grid">
-      <article class="card">
+  <main id="top">
+    <section class="poster-hero">
+      <div class="container poster-grid">
         <div>
-          <div class="preview-box preview-ink">
-            <div class="swatches" aria-label="Color palette">
-              <span class="swatch" style="background:#0b0d14" title="#0b0d14"></span>
-              <span class="swatch" style="background:#11141c" title="#11141c"></span>
-              <span class="swatch" style="background:#eef0f5" title="#eef0f5"></span>
-              <span class="swatch" style="background:#38bdf8" title="#38bdf8"></span>
+          <p class="store-announcement">
+            <span class="store-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3Z"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.53.235-1.006.61-1.34Zm11.244 11.244l2.927 2.927-10.89 6.21 7.963-9.137Zm3.988-2.275 2.42 1.38c.984.562.984 1.986 0 2.548l-2.42 1.38-3.175-3.175 3.175-2.133ZM6.89 1.805l10.89 6.21-2.927 2.927L6.89 1.805Z"/></svg>
+            </span>
+            Coming soon to Apple App Store &amp; Google Play · 100-runner beta
+          </p>
+          <h1>Complete a loop to capture the area and race segments</h1>
+          <p class="poster-sub">
+            Built for runners in Delhi, Mumbai, Bangalore, Pune, and Kolkata. Finish within 200 m of your start to capture the enclosed area, upload .fit and .gpx tracks, follow friends with kudos, and rank on local segments.
+          </p>
+
+          <form class="club-form" id="join" novalidate>
+            <div class="club-form-row">
+              <label for="club-email" class="sr-only">Email address</label>
+              <input id="club-email" type="email" placeholder="you@domain.com" autocomplete="email" required />
+              <label for="club-city" class="sr-only">Beta city</label>
+              <select id="club-city" aria-label="Beta city">
+                <option value="Bangalore">Bangalore</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Pune">Pune</option>
+                <option value="Kolkata">Kolkata</option>
+              </select>
+              <button type="submit" id="club-submit">Join beta waitlist</button>
             </div>
-            <div class="preview-title">Dark Ink</div>
+            <p class="club-msg" id="club-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="store-note">
+            Record directly in-app (with offline GPS buffering) or upload .fit and .gpx files.
+          </p>
+        </div>
+
+        <div class="run-box" id="run-preview">
+          <div class="run-head">
+            <div>
+              <div class="run-title">Cubbon Park 6K</div>
+              <div class="run-meta">6.12 km · 29:44 · 4:51 /km · +56 m</div>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Route capture comparison">
+              <button type="button" class="toggle-btn is-active" data-mode="closed">Closed loop</button>
+              <button type="button" class="toggle-btn" data-mode="open">Out &amp; back</button>
+            </div>
           </div>
-          <div class="meta" style="margin-top:16px;">
-            <h2>01. Dark Ink</h2>
-            <p>Night-run ink ramp with IBM Plex Sans, JetBrains Mono tabular figures, and a single sky-blue route accent.</p>
-            <ul>
-              <li>Interactive 5-city activity &amp; segment leaderboard preview</li>
-              <li>4-step upload-to-leaderboard workflow</li>
-            </ul>
+
+          <div class="run-visual">
+            <svg viewBox="0 0 360 170" class="run-svg" role="img" aria-label="Comparison between a closed loop capturing an area and an out-and-back line">
+              <rect width="360" height="170" fill="#12110f" />
+              <path d="M 0 56 L 360 56 M 0 114 L 360 114 M 90 0 L 90 170 M 225 0 L 225 170" stroke="rgba(239,233,222,0.06)" stroke-width="1" />
+              <path d="M 210 24 Q 290 16 325 76 Q 295 128 220 110 Z" fill="rgba(76, 195, 138, 0.08)" />
+              <polygon id="loop-poly" points="64,64 186,34 294,88 226,144 82,126" fill="rgba(229, 160, 13, 0.18)" stroke="#e5a00d" stroke-width="2.5" stroke-linejoin="round" />
+              <path id="loop-line" d="M 64 64 L 186 34 L 294 88 L 226 144 L 82 126 Z" fill="none" stroke="#e5a00d" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="64" cy="64" r="18" fill="rgba(76, 195, 138, 0.10)" stroke="#4cc38a" stroke-dasharray="4 3" stroke-width="1.25" />
+              <circle cx="64" cy="64" r="4.5" fill="#4cc38a" />
+              <circle id="loop-end" cx="74" cy="72" r="4" fill="#efe9de" />
+            </svg>
+          </div>
+
+          <div class="capture-readout">
+            <div>
+              <span class="readout-lbl">Capture result</span>
+              <strong class="readout-val accent" id="cap-result">0.82 km² captured</strong>
+            </div>
+            <div>
+              <span class="readout-lbl">Finish distance</span>
+              <strong class="readout-val" id="cap-finish">95 m from start</strong>
+            </div>
+          </div>
+          <p class="capture-note" id="cap-note">
+            Finished within 200 m of your start point, so the enclosed polygon is captured.
+          </p>
+
+          <div class="seg-mini">
+            <span>Matched segment: Queen Victoria Climb (1.2 km)</span>
+            <strong class="mono">#2 · 05:12</strong>
           </div>
         </div>
-        <a class="btn" href="prototypes/tactical-hud/index.html">Open Dark Ink</a>
-      </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div>
-          <div class="preview-box preview-paper">
-            <div class="swatches" aria-label="Color palette">
-              <span class="swatch" style="background:#f7f4ee" title="#f7f4ee"></span>
-              <span class="swatch" style="background:#fdfbf7" title="#fdfbf7"></span>
-              <span class="swatch" style="background:#1f1b16" title="#1f1b16"></span>
-              <span class="swatch" style="background:#b45309" title="#b45309"></span>
-            </div>
-            <div class="preview-title">Daylight Paper</div>
+    <section class="tabs-section" id="capabilities">
+      <div class="container">
+        <div class="tabs-header">
+          <div>
+            <h2>What ships in the beta</h2>
+            <p class="tabs-sub">Scoped for our first 100 runners across Delhi, Mumbai, Bangalore, Pune, and Kolkata.</p>
           </div>
-          <div class="meta" style="margin-top:16px;">
-            <h2>02. Daylight Paper</h2>
-            <p>Warm paper ramp with Instrument Serif display headline, Plus Jakarta Sans UI, and burnt-amber route lines.</p>
-            <ul>
-              <li>Interactive 5-city group feed card with working kudos button</li>
-              <li>Matched segment rank &amp; 3-column beta breakdown</li>
-            </ul>
+          <div class="tab-buttons" role="tablist" aria-label="Beta capabilities">
+            <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="tracking">Loop &amp; Tracking</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="feed">Feed &amp; Kudos</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="segments">Segments</button>
           </div>
         </div>
-        <a class="btn" href="prototypes/metro-atlas/index.html">Open Daylight Paper</a>
-      </article>
 
-      <article class="card">
-        <div>
-          <div class="preview-box preview-warm">
-            <div class="swatches" aria-label="Color palette">
-              <span class="swatch" style="background:#161513" title="#161513"></span>
-              <span class="swatch" style="background:#1c1a18" title="#1c1a18"></span>
-              <span class="swatch" style="background:#efe9de" title="#efe9de"></span>
-              <span class="swatch" style="background:#e5a00d" title="#e5a00d"></span>
+        <div class="tab-panel is-active" id="tab-tracking" role="tabpanel">
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>200 m closed-loop capture</h3>
+              <p>Finish within 200 m of your start to enclose the GPS polygon and capture the area on the map.</p>
             </div>
-            <div class="preview-title">Warm Track</div>
-          </div>
-          <div class="meta" style="margin-top:16px;">
-            <h2>03. Warm Track</h2>
-            <p>Warm dark asphalt ramp with Space Grotesk, DM Sans, and a single gold accent for the primary action and route line.</p>
-            <ul>
-              <li>Interactive Splits vs. Segments table toggle on a recorded 6K</li>
-              <li>Tabbed beta capabilities (Tracking, Feed, Segments)</li>
-            </ul>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m5-7-5-5-5 5m14 7v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>.fit and .gpx file uploads</h3>
+              <p>Record offline in-app or upload .fit and .gpx tracks with sub-second confirmation.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Personal activity details</h3>
+              <p>Inspect your route polyline, captured area, distance, pace, splits, and elevation gain.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>Reliable on flaky networks</h3>
+              <p>GPS points buffer locally during your run and retry uploads automatically when signal returns.</p>
+            </div>
           </div>
         </div>
-        <a class="btn" href="prototypes/kinetic-club/index.html">Open Warm Track</a>
-      </article>
-    </main>
-  </div>
+
+        <div class="tab-panel" id="tab-feed" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/></svg>Chronological group feed</h3>
+              <p>Follow other beta runners and read their recent loops in time order—no algorithmic reordering.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>One-tap kudos</h3>
+              <p>Acknowledge a friend's morning loop or weekend effort straight from the feed.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Fast feed reads</h3>
+              <p>Designed for &lt; 300 ms feed and activity loads even right after a Sunday group run burst.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Coming soon to iOS &amp; Android</h3>
+              <p>Native apps for Apple App Store and Google Play are in final beta prep.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-segments" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Road and trail segment matching</h3>
+              <p>Every uploaded run is checked against shared neighborhood segments to record valid efforts automatically.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/></svg>Best-effort leaderboards</h3>
+              <p>See the fastest time per runner on each segment alongside your own personal best.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>Up to 500 beta segments</h3>
+              <p>Focused segment coverage across popular loops in Delhi, Mumbai, Bangalore, Pune, and Kolkata.</p>
+            </div>
+            <div class="panel-item">
+              <h3><svg class="p-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Near-real-time updates</h3>
+              <p>Leaderboard standings update within seconds after your run finishes processing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="community-section" id="community">
+      <div class="container">
+        <div class="community-head">
+          <h2>Join our community</h2>
+          <p>Runs, splits, and post-run notes shared by beta runners across Indian cities.</p>
+        </div>
+
+        <div class="feed-grid">
+          <div class="feed-col">
+            <article class="feed-post">
+              <div class="feed-header">
+                <img class="feed-avatar" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/3.jpg" alt="Zaid Ali" />
+                <div>
+                  <div class="feed-author">Zaid Ali</div>
+                  <div class="feed-time">2 hours ago</div>
+                </div>
+              </div>
+              <p class="feed-text">Evening tempo along the waterfront. Held 5:10 /km for 6 km and still had legs left for a shakeout. Who’s chasing sub-5 tomorrow?</p>
+              <div class="feed-photo-wrap">
+                <img class="feed-photo" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/4.jpg" alt="Runner beside waterfront railing overlooking city skyline under bright blue sky" />
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action-btn" type="button" aria-label="Like post" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="feed-action-btn" type="button" aria-label="Comment on post">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="feed-col">
+            <article class="feed-post">
+              <div class="feed-header">
+                <img class="feed-avatar" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/5.jpg" alt="Ranjana" />
+                <div>
+                  <div class="feed-author">Ranjana</div>
+                  <div class="feed-time">3 hours ago</div>
+                </div>
+              </div>
+              <p class="feed-text">Golden-hour group run with the crew. 10 km at an easy 6:00 /km, all smiles on the hills.</p>
+              <div class="feed-photo-wrap">
+                <img class="feed-photo" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/6.jpg" alt="Three runners from behind on a road in warm sunset light" />
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action-btn" type="button" aria-label="Like post" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="feed-action-btn" type="button" aria-label="Comment on post">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="feed-post">
+              <div class="feed-header">
+                <img class="feed-avatar" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/7.jpg" alt="Meera Nair" />
+                <div>
+                  <div class="feed-author">Meera Nair</div>
+                  <div class="feed-time">Yesterday</div>
+                </div>
+              </div>
+              <p class="feed-text">Track intervals. 6 × 800m at 3:40 with 90s recovery. Legs are happy.</p>
+              <div class="feed-photo-wrap">
+                <img class="feed-photo" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/8.jpg" alt="Evening track runner mid-stride on a red running track" />
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action-btn" type="button" aria-label="Like post" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="feed-action-btn" type="button" aria-label="Comment on post">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="feed-col">
+            <article class="feed-post">
+              <div class="feed-header">
+                <img class="feed-avatar" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/9.jpg" alt="Kabir Malhotra" />
+                <div>
+                  <div class="feed-author">Kabir Malhotra</div>
+                  <div class="feed-time">5 hours ago</div>
+                </div>
+              </div>
+              <p class="feed-text">Half marathon day. Negative splits, strong finish, and the crowd carried me down the final mile.</p>
+              <div class="feed-photo-wrap">
+                <img class="feed-photo" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/10.jpg" alt="Smiling runner in a dark cap and race shirt among a crowd of runners" />
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action-btn" type="button" aria-label="Like post" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="feed-action-btn" type="button" aria-label="Comment on post">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="feed-col">
+            <article class="feed-post">
+              <div class="feed-header">
+                <img class="feed-avatar" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/11.jpg" alt="Ananya Verma" />
+                <div>
+                  <div class="feed-author">Ananya Verma</div>
+                  <div class="feed-time">Yesterday</div>
+                </div>
+              </div>
+              <p class="feed-text">Long run in the park. 18 km at a steady 5:50 /km with crisp air and zero hot spots.</p>
+              <div class="feed-photo-wrap">
+                <img class="feed-photo" src="https://tryjuice.ai/api/photos/3f9e3fe3-d597-47fa-b459-9c1d5a82d84e/12.jpg" alt="Road runner in profile wearing a hydration pack beside green trees" />
+              </div>
+              <div class="feed-actions">
+                <button class="feed-action-btn" type="button" aria-label="Like post" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="feed-action-btn" type="button" aria-label="Comment on post">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Kabzaa · Closed-loop GPS running · iOS &amp; Android Coming Soon</span>
+      <a href="#join">Join waitlist</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
